@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="School Digital Operations Suite for student management, ICT maintenance, finance sync, and SSO operations."
+  >
+  <meta name="theme-color" content="#0e2f2f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <title>School Digital Operations Suite</title>
+</head>
+<body>
+  <div class="shape shape-a"></div>
+  <div class="shape shape-b"></div>
+
+  <header class="site-header">
+    <p class="eyebrow">Unified School ICT Project</p>
+    <h1>School Digital Operations Suite</h1>
+    <p class="lead">
+      A practical prototype for Student Management, ICT hardware operations, finance integration, performance tuning, and secure SSO access.
+    </p>
+    <p class="status-pill" id="connectionStatus">Checking connection...</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-kpi reveal">
+      <h2>Operations Snapshot</h2>
+      <p class="section-copy">Live indicators generated from school operations data.</p>
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <p class="kpi-label">Students</p>
+          <p class="kpi-value" id="kpiStudents">0</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Open ICT Tickets</p>
+          <p class="kpi-value" id="kpiTickets">0</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Assets Due in 30 Days</p>
+          <p class="kpi-value" id="kpiAssetsDue">0</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Finance Sync Success</p>
+          <p class="kpi-value" id="kpiSyncRate">0%</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel reveal delay-1">
+      <h2>Student Registry (SMS)</h2>
+      <p class="section-copy">Search and filter active students across grade levels.</p>
+      <div class="controls">
+        <label for="studentSearch" class="sr-only">Search students</label>
+        <input id="studentSearch" type="search" placeholder="Search by name, student ID, or guardian...">
+        <label for="gradeFilter" class="sr-only">Filter by grade</label>
+        <select id="gradeFilter">
+          <option value="all">All grades</option>
+          <option value="Grade 10">Grade 10</option>
+          <option value="Grade 11">Grade 11</option>
+          <option value="Grade 12">Grade 12</option>
+          <option value="Undergrad Year 1">Undergrad Year 1</option>
+        </select>
+      </div>
+      <ul id="studentList" class="card-list"></ul>
+    </section>
+
+    <section class="panel reveal delay-2">
+      <h2>ICT Asset Maintenance</h2>
+      <p class="section-copy">Track labs, UPS units, printers, scanners, and service windows.</p>
+      <ul id="assetList" class="card-list"></ul>
+    </section>
+
+    <section class="panel reveal">
+      <h2>ICT Service Desk</h2>
+      <p class="section-copy">Log and monitor software/hardware incidents and upgrades.</p>
+      <form id="ticketForm" class="ticket-form">
+        <label for="requesterInput">Requester</label>
+        <input id="requesterInput" type="text" maxlength="60" required>
+
+        <label for="locationInput">Location</label>
+        <input id="locationInput" type="text" maxlength="60" placeholder="Lab A, Registrar, Library..." required>
+
+        <label for="issueInput">Issue</label>
+        <input id="issueInput" type="text" maxlength="120" placeholder="Printer jam, LMS error, UPS battery warning..." required>
+
+        <label for="prioritySelect">Priority</label>
+        <select id="prioritySelect">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+          <option value="Critical">Critical</option>
+        </select>
+
+        <button type="submit">Create Ticket</button>
+      </form>
+      <ul id="ticketList" class="card-list"></ul>
+    </section>
+
+    <section class="panel reveal delay-1">
+      <h2>SMS ↔ 365BC Finance Sync</h2>
+      <p class="section-copy">Simulated REST-driven finance synchronization queue and logs.</p>
+      <div class="sync-toolbar">
+        <p id="syncQueueInfo" class="muted">Queue: 0 pending</p>
+        <button id="runSyncBtn" class="solid-btn" type="button">Run Sync Batch</button>
+      </div>
+      <ul id="syncLogList" class="card-list"></ul>
+    </section>
+
+    <section class="panel reveal delay-2">
+      <h2>Registration Performance</h2>
+      <p class="section-copy">High-traffic simulation with cache mode (Redis/Memcached concept).</p>
+      <div class="perf-control">
+        <label for="trafficInput">Concurrent registration users</label>
+        <input id="trafficInput" type="range" min="50" max="3000" step="50" value="600">
+        <p id="trafficValue">600 users</p>
+      </div>
+      <div class="perf-control perf-toggle">
+        <input id="cacheToggle" type="checkbox" checked>
+        <label for="cacheToggle">Enable cache layer</label>
+      </div>
+      <button id="simulatePerfBtn" class="ghost-btn" type="button">Simulate Throughput</button>
+      <p id="perfResult" class="muted">Waiting for simulation.</p>
+    </section>
+
+    <section class="panel panel-wide reveal">
+      <h2>API Catalog and SSO</h2>
+      <p class="section-copy">Documented endpoints and identity providers for secure app access.</p>
+      <div class="two-col">
+        <div>
+          <h3>REST Endpoints</h3>
+          <ul id="apiList" class="compact-list"></ul>
+        </div>
+        <div>
+          <h3>SSO Providers</h3>
+          <ul id="ssoList" class="compact-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Demo project: School Digital Operations Suite.</p>
+    <p>Designed to showcase software engineering, ICT support, integrations, and secure operations for schools.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

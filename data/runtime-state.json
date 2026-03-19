@@ -1,0 +1,30 @@
+{
+  "tickets": [],
+  "syncLogs": [],
+  "financeQueue": [
+    {
+      "invoiceId": "INV-2026-1001",
+      "studentId": "S-2026-0012",
+      "amount": 125,
+      "currency": "USD",
+      "term": "Term 1",
+      "status": "Pending"
+    },
+    {
+      "invoiceId": "INV-2026-1002",
+      "studentId": "S-2026-0033",
+      "amount": 84.5,
+      "currency": "USD",
+      "term": "Term 1",
+      "status": "Pending"
+    },
+    {
+      "invoiceId": "INV-2026-1003",
+      "studentId": "U-2026-0201",
+      "amount": 480,
+      "currency": "USD",
+      "term": "Semester 1",
+      "status": "Pending"
+    }
+  ]
+}

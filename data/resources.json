@@ -1,0 +1,166 @@
+{
+  "students": [
+    {
+      "studentId": "S-2026-0012",
+      "name": "Aisha Mwangi",
+      "grade": "Grade 10",
+      "guardian": "M. Mwangi",
+      "status": "Active",
+      "balanceDue": 125.0
+    },
+    {
+      "studentId": "S-2026-0019",
+      "name": "Daniel Ouma",
+      "grade": "Grade 11",
+      "guardian": "R. Ouma",
+      "status": "Active",
+      "balanceDue": 0
+    },
+    {
+      "studentId": "S-2026-0033",
+      "name": "Lynette Kariuki",
+      "grade": "Grade 12",
+      "guardian": "E. Kariuki",
+      "status": "Active",
+      "balanceDue": 84.5
+    },
+    {
+      "studentId": "U-2026-0201",
+      "name": "Noah Achieng",
+      "grade": "Undergrad Year 1",
+      "guardian": "S. Achieng",
+      "status": "Onboarding",
+      "balanceDue": 480.0
+    },
+    {
+      "studentId": "S-2026-0044",
+      "name": "Grace Njeri",
+      "grade": "Grade 11",
+      "guardian": "P. Njeri",
+      "status": "Active",
+      "balanceDue": 0
+    },
+    {
+      "studentId": "S-2026-0051",
+      "name": "Ibrahim Hassan",
+      "grade": "Grade 10",
+      "guardian": "K. Hassan",
+      "status": "Active",
+      "balanceDue": 45.25
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "ICT-UPS-021",
+      "type": "UPS",
+      "label": "APC Smart-UPS 2200",
+      "location": "Server Room",
+      "lastService": "2025-11-05",
+      "nextService": "2026-03-25",
+      "status": "Warning"
+    },
+    {
+      "assetId": "ICT-PRN-033",
+      "type": "Printer",
+      "label": "HP LaserJet Enterprise M507",
+      "location": "Registrar Office",
+      "lastService": "2026-01-10",
+      "nextService": "2026-07-10",
+      "status": "Healthy"
+    },
+    {
+      "assetId": "ICT-SCN-014",
+      "type": "Scanner",
+      "label": "Fujitsu fi-7160",
+      "location": "Admissions",
+      "lastService": "2025-10-01",
+      "nextService": "2026-04-01",
+      "status": "Warning"
+    },
+    {
+      "assetId": "ICT-LAB-109",
+      "type": "Lab Workstation",
+      "label": "Dell OptiPlex 7010 Set",
+      "location": "Lab B",
+      "lastService": "2026-02-15",
+      "nextService": "2026-08-15",
+      "status": "Healthy"
+    },
+    {
+      "assetId": "ICT-SRV-002",
+      "type": "Application Server",
+      "label": "SMS App Node",
+      "location": "Data Center Rack 2",
+      "lastService": "2025-09-12",
+      "nextService": "2026-03-20",
+      "status": "Critical"
+    }
+  ],
+  "financeQueue": [
+    {
+      "invoiceId": "INV-2026-1001",
+      "studentId": "S-2026-0012",
+      "amount": 125.0,
+      "currency": "USD",
+      "term": "Term 1",
+      "status": "Pending"
+    },
+    {
+      "invoiceId": "INV-2026-1002",
+      "studentId": "S-2026-0033",
+      "amount": 84.5,
+      "currency": "USD",
+      "term": "Term 1",
+      "status": "Pending"
+    },
+    {
+      "invoiceId": "INV-2026-1003",
+      "studentId": "U-2026-0201",
+      "amount": 480.0,
+      "currency": "USD",
+      "term": "Semester 1",
+      "status": "Pending"
+    }
+  ],
+  "apiCatalog": [
+    {
+      "method": "GET",
+      "path": "/api/v1/students",
+      "purpose": "List student records with paging and filters."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tickets",
+      "purpose": "Create ICT support incident tickets."
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/tickets/{id}/status",
+      "purpose": "Update ticket workflow status."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/finance/sync",
+      "purpose": "Push fee invoices from SMS to 365BC."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assets/maintenance",
+      "purpose": "Retrieve hardware service windows and alerts."
+    }
+  ],
+  "ssoProviders": [
+    {
+      "name": "Microsoft Entra ID",
+      "protocol": "OAuth2 / OpenID Connect",
+      "status": "Active",
+      "lastKeyRotation": "2026-02-19"
+    },
+    {
+      "name": "Google Workspace SAML",
+      "protocol": "SAML 2.0",
+      "status": "Active",
+      "lastKeyRotation": "2026-01-28"
+    }
+  ]
+}
