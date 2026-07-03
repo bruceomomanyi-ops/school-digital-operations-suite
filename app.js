@@ -73,8 +73,8 @@ async function requestJson(path, options = {}) {
   return payload;
 }
 
-function formatCurrency(amount, currency = "USD") {
-  return new Intl.NumberFormat(undefined, {
+function formatCurrency(amount, currency = "KES") {
+  return new Intl.NumberFormat("en-KE", {
     style: "currency",
     currency,
     minimumFractionDigits: 2,
@@ -181,7 +181,7 @@ function renderStudents() {
 
     const fee = document.createElement("p");
     fee.className = "meta";
-    fee.textContent = `Outstanding fees: ${formatCurrency(student.balanceDue, "USD")}`;
+    fee.textContent = `Outstanding fees: ${formatCurrency(student.balanceDue)}`;
 
     item.append(title, meta, fee);
     refs.studentList.appendChild(item);
