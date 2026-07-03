@@ -1,0 +1,101 @@
+openapi: 3.0.3
+info:
+  title: SchoolMS API (MVP)
+  version: 0.1.0
+  description: >-
+    Initial OpenAPI spec for SchoolMS. This contains a few core endpoints and example schemas to expand.
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+
+  /api/students:
+    get:
+      summary: List students
+      responses:
+        '200':
+          description: list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Student'
+    post:
+      summary: Create student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentCreate'
+      responses:
+        '201':
+          description: created
+
+  /api/admissions:
+    post:
+      summary: Submit admission application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Admission'
+      responses:
+        '201':
+          description: accepted
+
+components:
+  schemas:
+    Student:
+      type: object
+      properties:
+        id:
+          type: integer
+        firstName:
+          type: string
+        lastName:
+          type: string
+        dob:
+          type: string
+          format: date
+        email:
+          type: string
+
+    StudentCreate:
+      type: object
+      required: [firstName, lastName]
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+
+    Admission:
+      type: object
+      properties:
+        applicantName:
+          type: string
+        program:
+          type: string
+        documents:
+          type: array
+          items:
+            type: string

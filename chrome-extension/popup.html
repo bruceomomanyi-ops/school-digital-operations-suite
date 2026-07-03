@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Ops Launcher</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <h1>School Ops</h1>
+    <p class="muted">Web App Extension</p>
+
+    <div class="status-row">
+      <span id="statusDot" class="dot offline"></span>
+      <span id="statusText">Checking server...</span>
+    </div>
+
+    <p id="apiBase" class="api-base"></p>
+
+    <section class="kpis">
+      <h2>Quick KPIs</h2>
+      <ul>
+        <li>Students: <strong id="kpiStudents">-</strong></li>
+        <li>Open Tickets: <strong id="kpiTickets">-</strong></li>
+        <li>Assets Due Soon: <strong id="kpiAssets">-</strong></li>
+        <li>Sync Success: <strong id="kpiSync">-</strong></li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <button id="openAppBtn" type="button">Open Web App</button>
+      <button id="refreshBtn" type="button" class="ghost">Refresh</button>
+      <button id="settingsBtn" type="button" class="ghost">Settings</button>
+    </div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

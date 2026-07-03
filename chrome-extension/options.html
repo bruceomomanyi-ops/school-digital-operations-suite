@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Ops Extension Settings</title>
+  <style>
+    :root {
+      --ink: #16302e;
+      --muted: #4a6765;
+      --line: #c8d7d5;
+      --brand: #0f766e;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.1rem;
+      font: 15px/1.45 "Segoe UI", sans-serif;
+      color: var(--ink);
+      max-width: 700px;
+    }
+
+    h1 {
+      margin: 0 0 0.65rem;
+      font-size: 1.3rem;
+    }
+
+    p {
+      margin: 0 0 0.7rem;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      margin: 0.6rem 0 0.25rem;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      max-width: 430px;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      min-height: 2.4rem;
+      padding: 0.5rem 0.65rem;
+      font: inherit;
+    }
+
+    button {
+      margin-top: 0.75rem;
+      border: none;
+      background: linear-gradient(135deg, var(--brand) 0%, #0a5a54 100%);
+      color: #fff;
+      border-radius: 0.5rem;
+      min-height: 2.45rem;
+      padding: 0 1rem;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #savedMessage {
+      margin-left: 0.5rem;
+      color: #196b57;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <h1>School Ops Extension Settings</h1>
+  <p>Set the URL where your School Digital Operations Suite web app is running.</p>
+
+  <label for="apiBaseUrl">Web App Base URL</label>
+  <input id="apiBaseUrl" type="url" placeholder="http://127.0.0.1:8080">
+
+  <div>
+    <button id="saveBtn" type="button">Save</button>
+    <span id="savedMessage"></span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

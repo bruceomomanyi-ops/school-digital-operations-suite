@@ -1,0 +1,17 @@
+# Mac / Linux
+.DS_Store
+
+# Node
+node_modules/
+frontend/dist/
+
+# Java / Gradle
+**/build/
+/.gradle/
+backend/.gradle/
+backend/build/
+backend/*.jar
+backend/.idea/
+
+# OS
+Thumbs.db

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "School Ops Launcher",
+  "version": "1.0.0",
+  "description": "Launch and monitor the School Digital Operations Suite web app.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8080/*",
+    "http://localhost:8080/*"
+  ],
+  "action": {
+    "default_title": "School Ops",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}

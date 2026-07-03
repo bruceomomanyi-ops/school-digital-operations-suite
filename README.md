@@ -1,3 +1,61 @@
+# School Management System (MVP scaffold)
+
+This repository contains an initial scaffold for an enterprise School Management System.
+
+Quick start (requires Docker and Java 17 for the backend):
+
+```powershell
+docker-compose up -d
+cd backend
+./gradlew bootJar
+docker build -t schoolms-backend:local .
+docker run --rm -p 8080:8080 --env SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/schoolms schoolms-backend:local
+```
+
+The backend exposes a health endpoint at `/api/health` on port 8080.
+
+> Note: The backend includes Gradle wrapper files in `backend/`.
+> Install a Java 17 JDK and make sure `java` is on your PATH before running `./gradlew`.
+
+Next steps: scaffold frontend, create OpenAPI spec, seed data, and CI.
+
+Developer scripts:
+
+- Start dev environment (Docker Postgres, build backend, serve frontend):
+
+```powershell
+.
+\scripts\start-dev.ps1
+```
+
+CI:
+
+- A GitHub Actions workflow is included at `.github/workflows/ci.yml` which builds the backend and frontend on push and PR.
+
+Final local setup (generate Gradle wrapper)
+
+If you do not have the Gradle wrapper files in `backend/`, run the helper which will generate them for you (it will download Gradle if needed):
+
+```powershell
+.
+\scripts\setup-local.ps1
+```
+
+Environment variables
+
+1. Copy `.env.example` to `.env` and set a secure `JWT_SECRET` before running in production.
+
+Upload to GitHub
+
+```powershell
+git init
+git add .
+git commit -m "Initial schoolms scaffold"
+gh repo create <your-org-or-username>/schoolms --public --source=. --remote=origin
+git push -u origin main
+```
+
+Replace `<your-org-or-username>` with your GitHub username or org. Alternatively create the repository through the GitHub web UI and push.
 # School Digital Operations Suite
 
 A practical school-focused web application that demonstrates student operations, ICT maintenance, finance integration flow, secure identity, and performance planning.
@@ -76,6 +134,25 @@ node server.js
 
 Open `http://127.0.0.1:8080`.
 
+## Chrome Extension
+
+This repo now includes a Chrome extension wrapper in `chrome-extension`.
+
+Load it in Chrome:
+
+1. Open `chrome://extensions`.
+2. Enable `Developer mode`.
+3. Click `Load unpacked`.
+4. Select the folder: `C:\Users\Administrator\New folder\chrome-extension`.
+5. Pin and open the `School Ops Launcher` extension.
+
+What it does:
+
+- Opens your web app in a new tab.
+- Checks `/api/health` and displays online/offline state.
+- Shows quick KPIs from `/api/kpis`.
+- Allows setting a custom backend URL in extension settings.
+
 ## API endpoints
 
 - `GET /api/bootstrap`
@@ -91,6 +168,10 @@ Open `http://127.0.0.1:8080`.
 - `GET /api/catalog`
 - `GET /api/sso`
 - `GET /api/health`
+
+API documentation (Swagger UI):
+
+- `http://localhost:8080/swagger-ui.html` (or `/swagger-ui/index.html`)
 
 ## Deploy on Azure Static Web Apps
 

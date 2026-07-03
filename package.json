@@ -4,7 +4,9 @@
   "private": true,
   "description": "School web application prototype for student management, ICT operations, finance sync, and SSO visibility.",
   "scripts": {
-    "start": "node server.js",
+    "start": "npm run build:frontend && node server.js",
+    "build:frontend": "npm run build --prefix frontend",
+    "dev": "npm --prefix frontend run dev",
     "check": "node --check server.js && node --check app.js"
   }
 }
